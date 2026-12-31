@@ -1,24 +1,58 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "music-player",
   "title": "Music player",
   "description": "One adjustable pocket music player for Blender, like those of about 2005, with a small colour screen.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/music-player",
-  "tags": [
-    "2000s",
-    "electronics",
-    "modern",
-    "mp3",
-    "music",
-    "player",
-    "screen"
-  ],
+  "tags": ["2000s", "electronics", "modern", "mp3", "music", "player", "screen"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "player", "name": "Player", "offer": {"kind": "node_group", "name": "Music player"}, "settings": {"Seed": 1}},
+    {
+      "id": "player-small",
+      "name": "Player small",
+      "offer": {"kind": "node_group", "name": "Music player"},
+      "settings": {"Seed": 2, "Width": 0.052, "Length": 0.091, "Thickness": 0.0125}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Music player",
+        "kind": "node_group",
+        "file": "Music player.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.061, "min": 0.045, "max": 0.08},
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.104, "min": 0.085, "max": 0.13},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.0155, "min": 0.009, "max": 0.025},
+          {
+            "name": "Corner radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.008,
+            "min": 0.006,
+            "max": 0.012,
+            "description": "Seen from above"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Front", "Back", "Buttons", "Screen", "Trim"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Music player", "kind": "object", "file": "Music player.blend"}
+    ]
   }
 }
