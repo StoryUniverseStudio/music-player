@@ -4,7 +4,7 @@
   "name": "music-player",
   "title": "Music player",
   "description": "One adjustable pocket music player for Blender, like those of about 2005, with a small colour screen.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/music-player",
